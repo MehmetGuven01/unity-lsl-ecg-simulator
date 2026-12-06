@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 /// <summary>
 /// Draws a scrolling ECG trace with a LineRenderer. Each new sample is appended
@@ -8,7 +8,7 @@ using UnityEngine;
 [RequireComponent(typeof(LineRenderer))]
 public class ECGGraph : MonoBehaviour
 {
-    [Header("Grafik Ayarlar�")]
+    [Header("Grafik Ayarları")]
     [Tooltip("Number of samples kept on the graph.")]
     public int maxPoints = 500;
 

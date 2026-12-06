@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using System.Collections;
 
 /// <summary>
@@ -8,7 +8,7 @@ using System.Collections;
 /// </summary>
 public class HeartBeatAnimator : MonoBehaviour
 {
-    [Header("Kalp At�m Efekti")]
+    [Header("Kalp Atım Efekti")]
     [Tooltip("Scale multiplier at the peak of a beat (1.50 = 50% larger).")]
     public float beatScaleMultiplier = 1.50f;
 

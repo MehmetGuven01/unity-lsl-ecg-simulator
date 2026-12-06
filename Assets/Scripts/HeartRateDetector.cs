@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using TMPro;
 
 /// <summary>
@@ -8,22 +8,22 @@ using TMPro;
 /// </summary>
 public class HeartRateDetector : MonoBehaviour
 {
-    [Header("UI Baðlantýlarý")]
+    [Header("UI BaÄŸlantÄ±larÄ±")]
     public TextMeshProUGUI bpmText;
     public TextMeshProUGUI statusText;
 
-    [Header("Ses Baðlantýsý")]
+    [Header("Ses BaÄŸlantÄ±sÄ±")]
     public AudioSource beepSound;
 
-    [Header("3D Kalp Baðlantýsý")]
+    [Header("3D Kalp BaÄŸlantÄ±sÄ±")]
     public HeartBeatAnimator heartAnimator;
 
     [Header("R-Peak Algoritma Parametreleri")]
     [Tooltip("Amplitude threshold for accepting an R-peak.")]
-    public float threshold = 0.70f;
+    public float threshold = 0.85f;
 
     [Tooltip("Time in seconds after an R-peak during which no new peak is accepted. Prevents counting the same QRS complex twice.")]
-    public float refractoryPeriod = 0.18f;
+    public float refractoryPeriod = 0.25f;
 
     [Tooltip("Sampling rate of the stream in Hz. Time is derived from the sample count, not from frame time.")]
     public float samplingRate = 250f;
@@ -47,7 +47,7 @@ public class HeartRateDetector : MonoBehaviour
                 {
                     float rrInterval = totalTime - lastPeakTime;
 
-                    // RR intervals outside the physiologically plausible range (24–400 BPM) are ignored.
+                    // RR intervals outside the physiologically plausible range (24â€“400 BPM) are ignored.
                     if (rrInterval >= 0.15f && rrInterval <= 2.5f)
                     {
                         float instantBpm = 60.0f / rrInterval;
@@ -89,19 +89,19 @@ public class HeartRateDetector : MonoBehaviour
         {
             if (bpm > 100)
             {
-                statusText.text = "UYARI: TAÞÝKARDÝ";
+                statusText.text = "UYARI: TAÅžÄ°KARDÄ°";
                 statusText.color = new Color(1f, 0.25f, 0.25f);
                 if (bpmText != null) bpmText.color = new Color(1f, 0.25f, 0.25f);
             }
             else if (bpm < 60)
             {
-                statusText.text = "UYARI: BRADÝKARDÝ";
+                statusText.text = "UYARI: BRADÄ°KARDÄ°";
                 statusText.color = new Color(1f, 0.8f, 0.2f);
                 if (bpmText != null) bpmText.color = new Color(1f, 0.8f, 0.2f);
             }
             else
             {
-                statusText.text = "RÝTÝM: NORMAL";
+                statusText.text = "RÄ°TÄ°M: NORMAL";
                 statusText.color = new Color(0.2f, 1f, 0.4f);
                 if (bpmText != null) bpmText.color = new Color(0.2f, 1f, 0.4f);
             }

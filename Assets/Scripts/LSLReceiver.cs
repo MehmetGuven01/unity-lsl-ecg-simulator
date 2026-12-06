@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using LSL;
@@ -10,11 +10,11 @@ using LSL;
 /// </summary>
 public class LSLReceiver : MonoBehaviour
 {
-    [Header("LSL Akýþ Ayarlarý")]
+    [Header("LSL AkÄ±ÅŸ AyarlarÄ±")]
     [Tooltip("Name of the LSL stream to resolve (must match StreamInfo.name on the Python side).")]
     public string streamName = "BioSignal_ECG";
 
-    [Header("Çizici (LineRenderer) Monitörleri")]
+    [Header("Ã‡izici (LineRenderer) MonitÃ¶rleri")]
     public ECGGraph cleanPlotter;
     public ECGGraph noisyPlotter;
     public ECGGraph filteredPlotter;
@@ -22,12 +22,12 @@ public class LSLReceiver : MonoBehaviour
     [Header("Biyosinyal Analiz & R-Peak")]
     public HeartRateDetector heartRateDetector;
 
-    [Header("Sinyal Kalite Ýndeksi (SQI)")]
+    [Header("Sinyal Kalite Ä°ndeksi (SQI)")]
     public SignalQualityMonitor sqiMonitor;
 
-    [Header("Filtreleme Ayarlarý")]
-    [Tooltip("Moving average window size. At 250 Hz, 5 samples = 20 ms, exactly one period of 50 Hz mains noise, so this value fully cancels the 50 Hz component.")]
-    public int filterWindowSize = 5;
+    [Header("Filtreleme AyarlarÄ±")]
+    [Tooltip("Moving average window size. At 250 Hz, 7 samples = 28 ms. This reduces 50 Hz mains noise to about 22% of its amplitude and smooths muscle noise. A window of 5 (20 ms, exactly one 50 Hz period) would cancel the 50 Hz component completely.")]
+    public int filterWindowSize = 7;
 
     private StreamInlet inlet;
     private float[] sample;
@@ -48,11 +48,11 @@ public class LSLReceiver : MonoBehaviour
             // Buffer size is taken from the stream's channel count.
             sample = new float[results[0].channel_count()];
 
-            Debug.Log($"<color=green>[LSL BAÐLANTISI BAÞARILI]</color> Akýþ bulundu: {streamName}");
+            Debug.Log($"<color=green>[LSL BAÄžLANTISI BAÅžARILI]</color> AkÄ±ÅŸ bulundu: {streamName}");
         }
         else
         {
-            Debug.LogWarning($"[LSL UYARI] '{streamName}' isimli akýþ bulunamadý! Python scriptini kontrol edin.");
+            Debug.LogWarning($"[LSL UYARI] '{streamName}' isimli akÄ±ÅŸ bulunamadÄ±! Python scriptini kontrol edin.");
         }
     }
 

@@ -4,13 +4,15 @@ A real-time ECG monitor simulation. A Python script generates a synthetic ECG si
 
 > **Disclaimer:** This is an educational simulation built as a personal project. It is **not a medical device** and must not be used for diagnosis.
 
+![Demo](docs/demo.gif)
+
 ## Features
 
 - **Synthetic ECG generator:** P, Q, R, S and T waves modeled as a sum of Gaussian functions, streamed at 250 Hz
 - **Live rhythm control:** switch between normal rhythm (75 BPM), tachycardia (130 BPM) and bradycardia (45 BPM) from the keyboard
 - **Noise injection:** 50 Hz mains interference plus muscle (EMG) noise on demand
 - **Three live traces:** clean signal, noisy signal and filtered signal
-- **Moving average filter** that fully cancels 50 Hz interference (see below)
+- **Moving average filter** that suppresses 50 Hz interference and muscle noise
 - **R-peak detection** with refractory period and hysteresis, instantaneous BPM and rhythm classification
 - **Signal Quality Index (SQI)** display
 - **Animated 3D heart** and monitor beep synchronized with each detected beat
@@ -30,9 +32,9 @@ A real-time ECG monitor simulation. A Python script generates a synthetic ECG si
 
 **Signal generation.** Each wave is a Gaussian placed at a fixed position in the cardiac cycle. The signal is generated from a phase value (0–1) rather than from time, so changing the heart rate does not break the waveform; only the speed of the cycle changes. Samples are sent in chunks of 5 (50 packets per second), and send times are scheduled against a fixed reference to avoid timing drift.
 
-**Filtering.** The noisy channel passes through a 5-sample moving average. At 250 Hz, 5 samples span 20 ms, which is exactly one period of 50 Hz. Averaging over a full period cancels the 50 Hz component completely, while random muscle noise is reduced.
+**Filtering.** The noisy channel passes through a 7-sample moving average (28 ms at 250 Hz). This reduces the 50 Hz mains interference to about 22% of its amplitude and smooths random muscle noise. The window size is adjustable in the Inspector: a 5-sample window spans exactly one 50 Hz period (20 ms) and cancels the 50 Hz component completely, at the cost of less smoothing of muscle noise.
 
-**R-peak detection.** A beat is detected when the signal rises above a threshold. A refractory period (180 ms) prevents the same QRS complex from being counted twice, and hysteresis prevents double detections from small fluctuations around the threshold. Time is derived from the sample count, so BPM stays accurate regardless of frame rate.
+**R-peak detection.** A beat is detected when the signal rises above a threshold. A refractory period (250 ms) prevents the same QRS complex from being counted twice, and hysteresis prevents double detections from small fluctuations around the threshold. Time is derived from the sample count, so BPM stays accurate regardless of frame rate.
 
 **Signal Quality Index.** The SQI shown on screen is a simulation-based indicator. It is computed from the mean absolute difference between the clean reference channel and the noisy channel. This is only possible in simulation, since a real device has no clean reference signal.
 
